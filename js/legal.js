@@ -91,7 +91,7 @@ const LEGAL_CONTENT = {
       Links umgehend entfernt.</p>
 
       <h3>Lizenz und Kartendaten</h3>
-      <p>Die Inhalte dieser Plattform stehen, soweit nicht anders angegeben, unter der Lizenz
+      <p>Die auf dieser Webseite bereitgestellten Daten stehen unter der Lizenz
       <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener noreferrer">Creative Commons
       Namensnennung – Weitergabe unter gleichen Bedingungen 4.0 International (CC BY-SA 4.0)</a>.</p>
       <p>Kartendaten: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap-Mitwirkende</a>
@@ -130,9 +130,8 @@ const LEGAL_CONTENT = {
       Should we become aware of any infringements, such links will be removed immediately.</p>
 
       <h3>License and map data</h3>
-      <p>Unless stated otherwise, the content of this platform is licensed under
-      <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons
-      Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)</a>.</p>
+      <p>The data provided on this website are licensed under
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</p>
       <p>Map data: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>
       (ODbL). Map library: <a href="https://leafletjs.com/" target="_blank" rel="noopener noreferrer">Leaflet</a>.</p>
     `,
