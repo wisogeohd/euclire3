@@ -39,6 +39,13 @@ const HAZARD_TAGS = {
 };
 
 // ── State ──────────────────────────────────────────────────────────────────
+// Links für den Button "Publikation & Daten" (unten rechts auf der Karte).
+// Leer lassen = Klick zeigt "Work in Progress".
+const RESOURCE_LINKS = {
+  paper: '',   // z. B. 'https://doi.org/10.xxxx/xxxxx'
+  data:  '',   // z. B. 'PR_Cases_Europe_AL.xlsx' oder Zenodo-/heiDATA-Link
+};
+
 let map, clusterGroup;
 let allCases = [];
 let visibleCases = [];
@@ -377,6 +384,15 @@ function fitAll() {
 
 // ── Filter UI events ──────────────────────────────────────────────────────
 function initUIEvents() {
+  // Navbar tabs: only "Karte" is implemented so far, others show a notice
+  document.querySelectorAll('#main-nav a').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      if (link.dataset.i18n === 'nav_map') return;
+      showToast(`${t(link.dataset.i18n)} – ${t('work_in_progress')}`);
+    });
+  });
+
   // Search
   const searchEl = document.getElementById('search-input');
   searchEl?.addEventListener('input', e => {
@@ -436,6 +452,32 @@ function initUIEvents() {
   document.getElementById('detail-close-tab')?.addEventListener('click', closeDetail);
   document.getElementById('detail-overlay')?.addEventListener('click', closeDetail);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
+
+  // Publikation & Daten
+  const resBtn  = document.getElementById('btn-resources');
+  const resMenu = document.getElementById('res-menu');
+  const setResMenu = open => {
+    if (!resMenu) return;
+    resMenu.hidden = !open;
+    resBtn.setAttribute('aria-expanded', String(open));
+    resBtn.classList.toggle('active', open);
+  };
+  resBtn?.addEventListener('click', e => { e.stopPropagation(); setResMenu(resMenu.hidden); });
+  document.addEventListener('click', e => {
+    if (resMenu && !resMenu.hidden && !e.target.closest('#resources-ctrl')) setResMenu(false);
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setResMenu(false); });
+  document.querySelectorAll('.res-item').forEach(item => {
+    const url = RESOURCE_LINKS[item.dataset.res];
+    if (url) item.href = url;
+    item.addEventListener('click', e => {
+      if (!RESOURCE_LINKS[item.dataset.res]) {
+        e.preventDefault();
+        showToast(`${t('res_' + item.dataset.res)} – ${t('work_in_progress')}`);
+      }
+      setResMenu(false);
+    });
+  });
 
   // Mobile panel toggle
   document.getElementById('toggle-panel-btn')?.addEventListener('click', () => {
@@ -504,7 +546,8 @@ function showToast(msg, duration = 3000) {
   if (!el) return;
   el.textContent = msg;
   el.classList.add('show');
-  setTimeout(() => el.classList.remove('show'), duration);
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => el.classList.remove('show'), duration);
 }
 
 // ── expose for inline onclick ─────────────────────────────────────────────

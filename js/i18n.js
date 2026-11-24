@@ -11,6 +11,7 @@ const TRANSLATIONS = {
     nav_compare:      'Vergleich',
     nav_insights:     'Erkenntnisse',
     nav_resources:    'Ressourcen',
+    nav_imprint:      'Impressum',
 
     // Left panel
     panel_header:     'Fallsuche & Filter',
@@ -96,6 +97,12 @@ const TRANSLATIONS = {
     popup_btn:        'Details anzeigen →',
     unknown_location: 'Unbekannter Standort',
     err_no_data:      'Fehler: Datendatei nicht geladen.',
+    work_in_progress: 'Work in Progress',
+
+    // Publikation & Daten
+    res_title:        'Publikation & Daten',
+    res_paper:        'Paper',
+    res_data:         'Datensatz (Excel)',
   },
 
   en: {
@@ -105,6 +112,7 @@ const TRANSLATIONS = {
     nav_compare:      'Comparisons',
     nav_insights:     'Insights',
     nav_resources:    'Resources',
+    nav_imprint:      'Legal Notice',
 
     // Left panel
     panel_header:     'Case Search & Filter',
@@ -190,6 +198,12 @@ const TRANSLATIONS = {
     popup_btn:        'View details →',
     unknown_location: 'Unknown location',
     err_no_data:      'Error: data file not loaded.',
+    work_in_progress: 'Work in Progress',
+
+    // Publication & data
+    res_title:        'Publication & Data',
+    res_paper:        'Paper',
+    res_data:         'Dataset (Excel)',
   }
 };
 
@@ -253,4 +267,7 @@ function applyTranslations() {
   if (optRetreat) optRetreat.textContent = t('opt_retreat');
   const optRelocation = document.getElementById('opt-relocation');
   if (optRelocation) optRelocation.textContent = t('opt_relocation');
+
+  // Impressum: open modal follows language switch
+  if (typeof renderLegalModal === 'function') renderLegalModal();
 }
